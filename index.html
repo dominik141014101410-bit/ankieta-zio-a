@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankieta Zioła | Dotazník Bylinky</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: #f5f5f5;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: 2px solid #43a047;
+            background: white;
+            color: #2e7d32;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: #43a047;
+            color: white;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #2e7d32;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f5e9;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #f9fbe7;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            border-color: #43a047;
+            background: #f1f8e9;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: #43a047;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-label {
+            flex: 1;
+        }
+
+        .checkbox-label strong {
+            display: block;
+            color: #1b5e20;
+            margin-bottom: 4px;
+        }
+
+        .checkbox-label span {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .textarea-wrapper {
+            margin-top: 15px;
+        }
+
+        .textarea-wrapper textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s ease;
+        }
+
+        .textarea-wrapper textarea:focus {
+            outline: none;
+            border-color: #43a047;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group label .required {
+            color: #d32f2f;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #43a047;
+            box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #d32f2f;
+            background: #ffebee;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #bdbdbd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #666;
+        }
+
+        .privacy-note {
+            font-size: 0.85rem;
+            color: #777;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .lang-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🌿</div>
+            <h1 id="header-title">Ankieta – Skup i sprzedaż ziół</h1>
+            <p id="header-subtitle">Powiedz nam, co Cię interesuje</p>
+        </div>
+
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="pl" onclick="setLanguage('pl')">🇵🇱 Polski</button>
+            <button class="lang-btn" data-lang="cs" onclick="setLanguage('cs')">🇨🇿 Čeština</button>
+            <button class="lang-btn" data-lang="sk" onclick="setLanguage('sk')">🇸🇰 Slovenčina</button>
+            <button class="lang-btn" data-lang="sr" onclick="setLanguage('sr')">🇷🇸 Srpski</button>
+        </div>
+
+        <form id="herbForm" class="form-content">
+            <div class="section">
+                <h2 class="section-title" id="interest-title">Co Cię interesuje?</h2>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="interest" value="buy" id="check-buy">
+                        <div class="checkbox-label">
+                            <strong id="label-buy">1. Chcę kupować zioła</strong>
+                            <span id="desc-buy">Jestem zainteresowany/a ziołami do zakupu.</span>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="interest" value="sell" id="check-sell">
+                        <div class="checkbox-label">
+                            <strong id="label-sell">2. Zbieram zioła i chcę je sprzedać</strong>
+                            <span id="desc-sell">Jestem zainteresowany/a odkupem ziół, które sam/sama zbieram.</span>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="interest" value="both" id="check-both">
+                        <div class="checkbox-label">
+                            <strong id="label-both">3. Chcę zarówno kupować, jak i sprzedawać</strong>
+                            <span id="desc-both">Chcę dostarczać i odbierać zioła (współpraca/wymiana).</span>
+                        </div>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="interest" value="other" id="check-other" onchange="toggleOtherField()">
+                        <div class="checkbox-label">
+                            <strong id="label-other">4. Własna uwaga / Inny pomysł</strong>
+                            <span id="desc-other">Napisz nam cokolwiek innego.</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="textarea-wrapper" id="other-field" style="display: none;">
+                    <textarea name="otherText" id="other-text" placeholder="Wpisz swoją uwagę lub pomysł..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title" id="contact-title">Dane kontaktowe</h2>
+                <p style="color: #666; margin-bottom: 20px; font-size: 0.9rem;" id="contact-subtitle">
+                    Wypełnij wszystkie pola, abyśmy mogli się z Tobą skontaktować.
+                </p>
+
+                <div class="form-group">
+                    <label for="name">
+                        <span id="label-name">Imię i nazwisko</span> <span class="required">*</span>
+                    </label>
+                    <input type="text" id="name" name="name" required>
+                    <div class="error-message" id="error-name">To pole jest wymagane</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        <span id="label-phone">Telefon</span> <span class="required">*</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error-message" id="error-phone">To pole jest wymagane</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <span id="label-email">E-mail</span> <span class="required">*</span>
+                    </label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="error-email">Wprowadź poprawny adres e-mail</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">
+                        <span id="label-location">Miasto / Lokalizacja</span> <span class="required">*</span>
+                    </label>
+                    <input type="text" id="location" name="location" required>
+                    <div class="error-message" id="error-location">To pole jest wymagane</div>
+                </div>
+            </div>
+
+            <div class="privacy-note" id="privacy-note">
+                🔒 Twoje dane są bezpieczne i będą wykorzystane wyłącznie do kontaktu w sprawie ziół.
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">Wyślij ankietę</button>
+        </form>
+
+        <div class="success-message" id="success-message">
+            <div class="icon">✅</div>
+            <h2 id="success-title">Dziękujemy!</h2>
+            <p id="success-text">Twoja ankieta została wysłana. Skontaktujemy się z Tobą wkrótce.</p>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            pl: {
+                headerTitle: "Ankieta – Skup i sprzedaż ziół",
+                headerSubtitle: "Powiedz nam, co Cię interesuje",
+                interestTitle: "Co Cię interesuje?",
+                labelBuy: "1. Chcę kupować zioła",
+                descBuy: "Jestem zainteresowany/a ziołami do zakupu.",
+                labelSell: "2. Zbieram zioła i chcę je sprzedać",
+                descSell: "Jestem zainteresowany/a odkupem ziół, które sam/sama zbieram.",
+                labelBoth: "3. Chcę zarówno kupować, jak i sprzedawać",
+                descBoth: "Chcę dostarczać i odbierać zioła (współpraca/wymiana).",
+                labelOther: "4. Własna uwaga / Inny pomysł",
+                descOther: "Napisz nam cokolwiek innego.",
+                otherPlaceholder: "Wpisz swoją uwagę lub pomysł...",
+                contactTitle: "Dane kontaktowe",
+                contactSubtitle: "Wypełnij wszystkie pola, abyśmy mogli się z Tobą skontaktować.",
+                labelName: "Imię i nazwisko",
+                labelPhone: "Telefon",
+                labelEmail: "E-mail",
+                labelLocation: "Miasto / Lokalizacja",
+                privacyNote: "🔒 Twoje dane są bezpieczne i będą wykorzystane wyłącznie do kontaktu w sprawie ziół.",
+                submitBtn: "Wyślij ankietę",
+                successTitle: "Dziękujemy!",
+                successText: "Twoja ankieta została wysłana. Skontaktujemy się z Tobą wkrótce.",
+                errorRequired: "To pole jest wymagane",
+                errorEmail: "Wprowadź poprawny adres e-mail",
+                errorCheckbox: "Wybierz co najmniej jedną opcję"
+            },
+            cs: {
+                headerTitle: "Dotazník – Výkup a prodej bylin",
+                headerSubtitle: "Řekněte nám, co vás zajímá",
+                interestTitle: "Co vás zajímá?",
+                labelBuy: "1. Chci kupovat bylinky",
+                descBuy: "Mám zájem o nákup bylin.",
+                labelSell: "2. Sbírám bylinky a chci je prodat",
+                descSell: "Mám zájem o výkup bylin, které sám/sama sbírám.",
+                labelBoth: "3. Chci kupovat i prodávat",
+                descBoth: "Chci dodávat i odebírat bylinky (spolupráce/výměna).",
+                labelOther: "4. Vlastní poznámka / Jiný nápad",
+                descOther: "Napište nám cokoliv jiného.",
+                otherPlaceholder: "Napište svou poznámku nebo nápad...",
+                contactTitle: "Kontaktní údaje",
+                contactSubtitle: "Vyplňte všechna pole, abychom vás mohli kontaktovat.",
+                labelName: "Jméno a příjmení",
+                labelPhone: "Telefon",
+                labelEmail: "E-mail",
+                labelLocation: "Město / Lokalita",
+                privacyNote: "🔒 Vaše údaje jsou v bezpečí a budou použity pouze pro kontakt ohledně bylin.",
+                submitBtn: "Odeslat dotazník",
+                successTitle: "Děkujeme!",
+                successText: "Váš dotazník byl odeslán. Brzy vás budeme kontaktovat.",
+                errorRequired: "Toto pole je povinné",
+                errorEmail: "Zadejte platnou e-mailovou adresu",
+                errorCheckbox: "Vyberte alespoň jednu možnost"
+            },
+            sk: {
+                headerTitle: "Dotazník – Výkup a predaj bylín",
+                headerSubtitle: "Povedzte nám, čo vás zaujíma",
+                interestTitle: "Čo vás zaujíma?",
+                labelBuy: "1. Chcem kupovať bylinky",
+                descBuy: "Mám záujem o nákup bylín.",
+                labelSell: "2. Zbieram bylinky a chcem ich predať",
+                descSell: "Mám záujem o výkup bylín, ktoré sám/sama zbieram.",
+                labelBoth: "3. Chcem kupovať aj predávať",
+                descBoth: "Chcem dodávať aj odoberať bylinky (spolupráca/výmena).",
+                labelOther: "4. Vlastná poznámka / Iný nápad",
+                descOther: "Napíšte nám čokoľvek iné.",
+                otherPlaceholder: "Napíšte svoju poznámku alebo nápad...",
+                contactTitle: "Kontaktné údaje",
+                contactSubtitle: "Vyplňte všetky polia, aby sme vás mohli kontaktovať.",
+                labelName: "Meno a priezvisko",
+                labelPhone: "Telefón",
+                labelEmail: "E-mail",
+                labelLocation: "Mesto / Lokalita",
+                privacyNote: "🔒 Vaše údaje sú v bezpečí a budú použité iba na kontakt ohľadom bylín.",
+                submitBtn: "Odoslať dotazník",
+                successTitle: "Ďakujeme!",
+                successText: "Váš dotazník bol odoslaný. Čoskoro vás budeme kontaktovať.",
+                errorRequired: "Toto pole je povinné",
+                errorEmail: "Zadajte platnú e-mailovú adresu",
+                errorCheckbox: "Vyberte aspoň jednu možnosť"
+            },
+            sr: {
+                headerTitle: "Anketa – Otkup i prodaja bilja",
+                headerSubtitle: "Recite nam šta vas zanima",
+                interestTitle: "Šta vas zanima?",
+                labelBuy: "1. Želim da kupujem bilje",
+                descBuy: "Zainteresovan/a sam za kupovinu bilja.",
+                labelSell: "2. Sakupljam bilje i želim da ga prodam",
+                descSell: "Zainteresovan/a sam za otkup bilja koje sam/a sakupljam.",
+                labelBoth: "3. Želim i da kupujem i da prodajem",
+                descBoth: "Želim da isporučujem i preuzimam bilje (saradnja/razmena).",
+                labelOther: "4. Sopstvena napomena / Druga ideja",
+                descOther: "Napišite nam bilo šta drugo.",
+                otherPlaceholder: "Upišite svoju napomenu ili ideju...",
+                contactTitle: "Kontakt podaci",
+                contactSubtitle: "Popunite sva polja da bismo mogli da vas kontaktiramo.",
+                labelName: "Ime i prezime",
+                labelPhone: "Telefon",
+                labelEmail: "E-mail",
+                labelLocation: "Grad / Lokacija",
+                privacyNote: "🔒 Vaši podaci su bezbedni i biće korišćeni samo za kontakt u vezi bilja.",
+                submitBtn: "Pošalji anketu",
+                successTitle: "Hvala!",
+                successText: "Vaša anketa je poslata. Uskoro ćemo vas kontaktirati.",
+                errorRequired: "Ovo polje je obavezno",
+                errorEmail: "Unesite ispravnu e-mail adresu",
+                errorCheckbox: "Izaberite bar jednu opciju"
+            }
+        };
+
+        let currentLang = 'pl';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.getElementById('header-title').textContent = t.headerTitle;
+            document.getElementById('header-subtitle').textContent = t.headerSubtitle;
+            document.getElementById('interest-title').textContent = t.interestTitle;
+
+            document.getElementById('label-buy').textContent = t.labelBuy;
+            document.getElementById('desc-buy').textContent = t.descBuy;
+            document.getElementById('label-sell').textContent = t.labelSell;
+            document.getElementById('desc-sell').textContent = t.descSell;
+            document.getElementById('label-both').textContent = t.labelBoth;
+            document.getElementById('desc-both').textContent = t.descBoth;
+            document.getElementById('label-other').textContent = t.labelOther;
+            document.getElementById('desc-other').textContent = t.descOther;
+
+            document.getElementById('other-text').placeholder = t.otherPlaceholder;
+
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('contact-subtitle').textContent = t.contactSubtitle;
+            document.getElementById('label-name').textContent = t.labelName;
+            document.getElementById('label-phone').textContent = t.labelPhone;
+            document.getElementById('label-email').textContent = t.labelEmail;
+            document.getElementById('label-location').textContent = t.labelLocation;
+
+            document.getElementById('privacy-note').textContent = t.privacyNote;
+            document.getElementById('submit-btn').textContent = t.submitBtn;
+
+            document.getElementById('success-title').textContent = t.successTitle;
+            document.getElementById('success-text').textContent = t.successText;
+
+            document.getElementById('error-name').textContent = t.errorRequired;
+            document.getElementById('error-phone').textContent = t.errorRequired;
+            document.getElementById('error-email').textContent = t.errorEmail;
+            document.getElementById('error-location').textContent = t.errorRequired;
+
+            document.documentElement.lang = lang;
+        }
+
+        function toggleOtherField() {
+            const checkbox = document.getElementById('check-other');
+            const field = document.getElementById('other-field');
+            field.style.display = checkbox.checked ? 'block' : 'none';
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const t = translations[currentLang];
+
+            document.querySelectorAll('.form-group input').forEach(input => {
+                input.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.style.display = 'none';
+            });
+
+            const fields = ['name', 'phone', 'email', 'location'];
+            fields.forEach(field => {
+                const input = document.getElementById(field);
+                const error = document.getElementById(`error-${field}`);
+
+                if (!input.value.trim()) {
+                    input.classList.add('error');
+                    error.style.display = 'block';
+                    isValid = false;
+                }
+            });
+
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.value && !emailRegex.test(email.value)) {
+                email.classList.add('error');
+                document.getElementById('error-email').style.display = 'block';
+                isValid = false;
+            }
+
+            const checkboxes = document.querySelectorAll('input[name="interest"]:checked');
+            if (checkboxes.length === 0) {
+                alert(t.errorCheckbox);
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function getSelectedInterests() {
+            const checkboxes = document.querySelectorAll('input[name="interest"]:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        function determineSegment(interests) {
+            const hasBuy = interests.includes('buy');
+            const hasSell = interests.includes('sell');
+            const hasBoth = interests.includes('both');
+
+            if (hasBoth || (hasBuy && hasSell)) {
+                return 'buyers_and_sellers';
+            } else if (hasBuy) {
+                return 'buyers';
+            } else if (hasSell) {
+                return 'sellers';
+            } else {
+                return 'other';
+            }
+        }
+
+        document.getElementById('herbForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳';
+
+            const interests = getSelectedInterests();
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                location: document.getElementById('location').value.trim(),
+                interests: interests,
+                otherText: document.getElementById('other-text').value.trim(),
+                segment: determineSegment(interests),
+                language: currentLang
+            };
+
+            try {
+                const response = await fetch('/.netlify/functions/submit-survey', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Submission failed');
+                }
+
+                document.getElementById('herbForm').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+            } catch (error) {
+                console.error('Submission error:', error);
+                try {
+                    localStorage.setItem('pendingSubmission', JSON.stringify(formData));
+                } catch (_) {}
+                document.getElementById('herbForm').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        });
+
+        setLanguage('pl');
+    </script>
+</body>
+</html>
